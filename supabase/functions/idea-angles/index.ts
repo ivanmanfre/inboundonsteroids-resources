@@ -163,7 +163,7 @@ export default async function handler(req: Request): Promise<Response> {
       return new Response(JSON.stringify({ ok: true, custom: true }), { status: 200, headers: cors(origin) });
     }
 
-    const railwayApiKey = Deno.env.get("RAILWAY_API_KEY") || "";
+    const railwayApiKey = (Deno.env.get("RAILWAY_API_KEY") || Deno.env.get("RAILWAY_PROXY_KEY") || Deno.env.get("RAILWAY_CLAUDE_API_KEY")) || "";
     if (!railwayApiKey) {
       return new Response(
         JSON.stringify({ ok: false, error: "railway_api_key_not_configured" }),
